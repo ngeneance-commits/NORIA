@@ -17,6 +17,7 @@ skills-lock.json
 !.yarn/plugins
 !.yarn/releases
 !.yarn/versions
+/generated
 
 # testing
 /coverage

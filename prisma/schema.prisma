@@ -1,8 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
   provider = "prisma-client"
   output   = "../generated/prisma"
@@ -10,4 +5,81 @@ generator client {
 
 datasource db {
   provider = "mysql"
+}
+
+model commentaire {
+  id             Int                @id @default(autoincrement())
+  publication_id Int
+  utilisateur_id Int
+  cree_le        DateTime           @default(now()) @db.DateTime(0)
+  modifie_le     DateTime           @default(now()) @db.DateTime(0)
+  contenu        String             @db.Text
+  statut         commentaire_statut @default(visible)
+  publication    publication        @relation(fields: [publication_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "commentaire_ibfk_1")
+  utilisateur    utilisateur        @relation(fields: [utilisateur_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "commentaire_ibfk_2")
+
+  @@index([publication_id], map: "publication_id")
+  @@index([utilisateur_id], map: "utilisateur_id")
+}
+
+model publication {
+  id             Int                   @id @default(autoincrement())
+  utilisateur_id Int
+  cree_le        DateTime              @default(now()) @db.DateTime(0)
+  modifie_le     DateTime              @default(now()) @db.DateTime(0)
+  statut         publication_statut?   @default(visible)
+  priorite       publication_priorite? @default(normal)
+  categorie      publication_categorie
+  contenu        String                @db.Text
+  commentaire    commentaire[]
+  utilisateur    utilisateur           @relation(fields: [utilisateur_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "publication_ibfk_1")
+
+  @@index([utilisateur_id], map: "utilisateur_id")
+}
+
+model utilisateur {
+  id                 Int                @id @default(autoincrement())
+  pseudonyme         String             @unique(map: "pseudonyme") @db.VarChar(100)
+  mot_de_passe_hache String             @db.VarChar(255)
+  role               utilisateur_role   @default(membre)
+  statut             utilisateur_statut @default(actif)
+  cree_le            DateTime           @default(now()) @db.DateTime(0)
+  commentaire        commentaire[]
+  publication        publication[]
+}
+
+enum utilisateur_role {
+  membre
+  psychologue
+  administrateur
+}
+
+enum publication_statut {
+  visible
+  masque
+}
+
+enum utilisateur_statut {
+  actif
+  suspendu
+  banni
+}
+
+enum publication_priorite {
+  urgent
+  normal
+}
+
+enum commentaire_statut {
+  visible
+  masque
+}
+
+enum publication_categorie {
+  etudes
+  famille
+  finances
+  relations
+  bien_etre @map("bien-etre")
+  autre
 }
