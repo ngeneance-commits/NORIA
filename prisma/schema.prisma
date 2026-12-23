@@ -22,36 +22,99 @@ model commentaire {
   @@index([utilisateur_id], map: "utilisateur_id")
 }
 
+model demande_aide {
+  id                                                   Int                   @id @default(autoincrement())
+  utilisateur_id                                       Int
+  psychologue_id                                       Int?
+  cree_le                                              DateTime              @default(now()) @db.DateTime(0)
+  modifie_le                                           DateTime              @default(now()) @db.DateTime(0)
+  contenu                                              String                @db.Text
+  priorite                                             demande_aide_priorite @default(normal)
+  statut                                               demande_aide_statut   @default(a_traiter)
+  utilisateur_demande_aide_utilisateur_idToutilisateur utilisateur           @relation("demande_aide_utilisateur_idToutilisateur", fields: [utilisateur_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "demande_aide_ibfk_1")
+  utilisateur_demande_aide_psychologue_idToutilisateur utilisateur?          @relation("demande_aide_psychologue_idToutilisateur", fields: [psychologue_id], references: [id], onUpdate: NoAction, map: "demande_aide_ibfk_2")
+
+  @@index([psychologue_id], map: "psychologue_id")
+  @@index([utilisateur_id], map: "utilisateur_id")
+}
+
+model notification {
+  id             Int                 @id @default(autoincrement())
+  utilisateur_id Int
+  message        String              @db.Text
+  lien           String              @db.VarChar(200)
+  statut         notification_statut @default(non_lue)
+  cree_le        DateTime            @default(now()) @db.DateTime(0)
+  utilisateur    utilisateur         @relation(fields: [utilisateur_id], references: [id], onDelete: Cascade, map: "notification_ibfk_1")
+
+  @@index([utilisateur_id], map: "utilisateur_id")
+}
+
+model profil_psychologue {
+  id                Int                               @id @default(autoincrement())
+  utilisateur_id    Int                               @unique(map: "utilisateur_id")
+  email             String                            @unique(map: "email") @db.VarChar(200)
+  telephone         String                            @db.VarChar(200)
+  nom               String                            @db.VarChar(200)
+  chemin_cni        String?                           @db.VarChar(200)
+  chemin_certificat String?                           @db.VarChar(200)
+  statut_dossier    profil_psychologue_statut_dossier @default(en_attente)
+  cree_le           DateTime                          @default(now()) @db.DateTime(0)
+  utilisateur       utilisateur                       @relation(fields: [utilisateur_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "profil_psychologue_ibfk_1")
+}
+
 model publication {
   id             Int                   @id @default(autoincrement())
   utilisateur_id Int
   cree_le        DateTime              @default(now()) @db.DateTime(0)
   modifie_le     DateTime              @default(now()) @db.DateTime(0)
-  statut         publication_statut?   @default(visible)
-  priorite       publication_priorite? @default(normal)
+  statut         publication_statut    @default(visible)
+  priorite       publication_priorite  @default(normal)
   categorie      publication_categorie
   contenu        String                @db.Text
   commentaire    commentaire[]
   utilisateur    utilisateur           @relation(fields: [utilisateur_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "publication_ibfk_1")
+  soutien        soutien[]
 
   @@index([utilisateur_id], map: "utilisateur_id")
 }
 
+model soutien {
+  publication_id Int
+  utilisateur_id Int
+  cree_le        DateTime    @default(now()) @db.DateTime(0)
+  publication    publication @relation(fields: [publication_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "soutien_ibfk_1")
+  utilisateur    utilisateur @relation(fields: [utilisateur_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "soutien_ibfk_2")
+
+  @@id([publication_id, utilisateur_id])
+  @@index([utilisateur_id], map: "utilisateur_id")
+}
+
 model utilisateur {
-  id                 Int                @id @default(autoincrement())
-  pseudonyme         String             @unique(map: "pseudonyme") @db.VarChar(100)
-  mot_de_passe_hache String             @db.VarChar(255)
-  role               utilisateur_role   @default(membre)
-  statut             utilisateur_statut @default(actif)
-  cree_le            DateTime           @default(now()) @db.DateTime(0)
-  commentaire        commentaire[]
-  publication        publication[]
+  id                                                    Int                 @id @default(autoincrement())
+  pseudonyme                                            String              @unique(map: "pseudonyme") @db.VarChar(100)
+  mot_de_passe_hache                                    String              @db.VarChar(255)
+  role                                                  utilisateur_role    @default(membre)
+  statut                                                utilisateur_statut  @default(actif)
+  cree_le                                               DateTime            @default(now()) @db.DateTime(0)
+  commentaire                                           commentaire[]
+  demande_aide_demande_aide_utilisateur_idToutilisateur demande_aide[]      @relation("demande_aide_utilisateur_idToutilisateur")
+  demande_aide_demande_aide_psychologue_idToutilisateur demande_aide[]      @relation("demande_aide_psychologue_idToutilisateur")
+  notification                                          notification[]
+  profil_psychologue                                    profil_psychologue?
+  publication                                           publication[]
+  soutien                                               soutien[]
 }
 
 enum utilisateur_role {
   membre
   psychologue
   administrateur
+}
+
+enum notification_statut {
+  lue
+  non_lue
 }
 
 enum publication_statut {
@@ -70,6 +133,11 @@ enum publication_priorite {
   normal
 }
 
+enum demande_aide_priorite {
+  urgent
+  normal
+}
+
 enum commentaire_statut {
   visible
   masque
@@ -82,4 +150,17 @@ enum publication_categorie {
   relations
   bien_etre @map("bien-etre")
   autre
+}
+
+enum profil_psychologue_statut_dossier {
+  en_attente
+  valide
+  rejete
+  suspendu
+}
+
+enum demande_aide_statut {
+  a_traiter
+  en_cours
+  cloturee
 }
