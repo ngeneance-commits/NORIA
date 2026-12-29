@@ -49,3 +49,82 @@ body{
 .bienvenu-right Image{
     border-radius: 30px;
 }
+
+/*section presentation du fonctionnnement de noria*/
+
+.fonctionnement{
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    align-items: center;
+    text-align: start;
+    margin: 20px 10px 50px 10px;
+}
+.fonctionnement .card{
+    align-items: start;
+    border-radius: 20px;
+    background: #FFFFFF;
+    height: 150px;
+    width: 450px;
+    padding-top: 10px;
+    padding-left: 20px;
+}
+.fonctionnement .fonct{
+    border-radius: 100%;
+    background: #f97b9884;
+    width: 30px;
+    height: 30px;
+    
+}
+
+/*section des avantages de noria*/
+
+.avantage{
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    align-items: center;
+    text-align: start;
+    margin-top: 20px;
+    
+}
+.avantage .card{
+    align-items: start;
+    border-radius: 15px;
+    background: #FFFFFF;
+    height: 100px;
+    width: 450px;
+    padding-top: 10px;
+    padding-left: 20px;
+}
+
+/*bouton pour la candidature du psychologue*/
+
+.candi-psy{
+    display: flex;
+    width: 100%;
+    background: #812036e4;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+    border-radius: 20px;
+    margin-top: 15px;
+    padding: 5px;
+    margin-bottom: 10px;
+}
+.candi-psy .left{
+    text-align: start;
+    margin-top:10px ;
+    color:#FFFFFF;
+    margin-left: 15px;
+    
+    
+}
+.psy-boutton{
+    border-radius: 10px;
+    border-color: #812036e4;
+    color: #812036e4;
+    background: white;
+    margin-right: 10px;
+}
+

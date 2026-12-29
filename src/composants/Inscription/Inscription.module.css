@@ -1,0 +1,82 @@
+.creerCompte{
+    display: flex;
+    justify-content: space-between;
+    gap: 5px;
+}
+.formCompte{
+    width: 60%;
+    background: #FFFFFF;
+    border: #fd66a2;
+    border-radius: 20px;
+    margin-top: 20px;
+    padding: 15px;
+}
+.formCompte .left{
+    padding-left: 10px;
+    height: 330px;
+}
+.inputCompte{
+    margin-bottom: 10px;
+    width: 99%;
+    height: 40px;
+    border-color: black;
+    border-radius: 10px;
+    padding: 5px;
+
+}
+.btnCompte{
+    background: linear-gradient(
+        90deg,
+        #a87238e4,
+        #ad454b,
+        #98383d
+       
+    );
+    border-color: #FFFFFF;
+   
+    color: #FFFFFF;
+    border-radius: 10px;
+    width: 99%;
+    height: 43px;
+    margin: 5px;
+}
+.lien{
+    color: #b64371e4;
+}
+.right{
+    width: 40%;
+    margin-top: 12px;
+     
+}
+.rightPsy{
+    background: #fff;
+    border-radius: 20px;
+    margin: 10px;
+    padding: 15px;
+    height: 170px;
+}
+.btnPsy{
+    background: linear-gradient(
+        90deg,
+        #a87238e4,
+        #ad454b,
+        #98383d
+       
+    );
+    border-color: #FFFFFF;
+   
+    color: #FFFFFF;
+    border-radius: 10px;
+    width: 99%;
+    height: 43px;
+    margin: 5px;
+    text-align: center;
+}
+.rightCode{
+    background: #fff;
+    border-radius: 20px;
+    margin: 10px;
+    height: 150px;
+    padding: 15px;
+
+}

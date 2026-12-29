@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import styles from "./entete.module.css"
+import styles from "./Entete.module.css"
 
 export default function Entete(){
 
@@ -25,8 +25,8 @@ export default function Entete(){
 
                 <div className={`nav-links ${styles.lienEntete}`}>
                     <Link href="/">Acceuil</Link>
-                    <Link href="/inscription">Inscription</Link>
-                    <Link href="/connexion">Connexion</Link>
+                    <Link href="/visiteurs/inscription">Inscription</Link>
+                    <Link href="/visiteurs/connexion">Connexion</Link>
                     
                 </div>
 
